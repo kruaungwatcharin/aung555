@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สื่อการเรียนรู้ IoT | Internet of Things</title>
+
+<style>
+:root{
+    --primary:#2563eb;
+    --secondary:#06b6d4;
+    --success:#16a34a;
+    --danger:#dc2626;
+    --warning:#f59e0b;
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e2e8f0;
+}
+
+*{
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+}
+
+body.dark{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --text:#f8fafc;
+    --muted:#cbd5e1;
+    --border:#334155;
+}
+
+header{
+    min-height:420px;
+    padding:80px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    background:
+        radial-gradient(circle at 20% 20%,rgba(255,255,255,.2),transparent 25%),
+        radial-gradient(circle at 80% 70%,rgba(255,255,255,.15),transparent 25%),
+        linear-gradient(135deg,#1d4ed8,#0891b2);
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,78px);
+    margin:0;
+    font-weight:800;
+}
+
+.hero p{
+    font-size:clamp(18px,3vw,25px);
+    max-width:800px;
+    margin:15px auto;
+}
+
+.btn{
+    border:0;
+    border-radius:12px;
+    padding:12px 20px;
+    cursor:pointer;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-success{
+    background:var(--success);
+    color:white;
+}
+
+.btn-warning{
+    background:var(--warning);
+    color:white;
+}
+
+.btn-light{
+    background:white;
+    color:#1e293b;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(15,23,42,.96);
+    padding:10px;
+    display:flex;
+    gap:8px;
+    align-items:center;
+    overflow-x:auto;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:9px 13px;
+    border-radius:8px;
+    white-space:nowrap;
+}
+
+nav a:hover{
+    background:#334155;
+}
+
+.nav-spacer{
+    flex:1;
+}
+
+.container{
+    max-width:1150px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+section{
+    margin-bottom:55px;
+}
+
+.section-title{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.section-desc{
+    color:var(--muted);
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    margin:18px 0;
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
+}
+
+.icon-card{
+    text-align:center;
+    transition:.2s;
+}
+
+.icon-card:hover{
+    transform:translateY(-5px);
+}
+
+.icon{
+    font-size:48px;
+}
+
+.flow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:30px 0;
+}
+
+.flow-box{
+    background:var(--card);
+    border:2px solid var(--primary);
+    border-radius:15px;
+    padding:20px;
+    min-width:150px;
+    text-align:center;
+    font-weight:700;
+}
+
+.arrow{
+    font-size:28px;
+    color:var(--primary);
+}
+
+.sensor-demo{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.sensor-display{
+    text-align:center;
+    padding:30px;
+    border-radius:20px;
+    background:#0f172a;
+    color:white;
+}
+
+.temperature{
+    font-size:65px;
+    font-weight:800;
+}
+
+.gauge{
+    height:15px;
+    background:#334155;
+    border-radius:20px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.gauge-bar{
+    height:100%;
+    width:45%;
+    background:linear-gradient(90deg,#06b6d4,#f59e0b,#ef4444);
+    transition:.4s;
+}
+
+.simulation{
+    position:relative;
+    min-height:360px;
+    overflow:hidden;
+    background:
+        linear-gradient(rgba(37,99,235,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(37,99,235,.08) 1px,transparent 1px);
+    background-size:35px 35px;
+    border-radius:20px;
+    border:2px solid var(--border);
+}
+
+.device{
+    position:absolute;
+    padding:20px;
+    background:var(--card);
+    border:3px solid var(--primary);
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.device.sensor{
+    left:8%;
+    top:120px;
+}
+
+.device.cloud{
+    right:8%;
+    top:120px;
+}
+
+.device.home{
+    left:42%;
+    top:30px;
+}
+
+.packet{
+    position:absolute;
+    width:16px;
+    height:16px;
+    background:#22c55e;
+    border-radius:50%;
+    opacity:0;
+}
+
+.animate .packet{
+    animation:movePacket 3s linear infinite;
+}
+
+@keyframes movePacket{
+    0%{
+        left:18%;
+        top:160px;
+        opacity:1;
+    }
+    45%{
+        left:45%;
+        top:100px;
+        opacity:1;
+    }
+    100%{
+        left:78%;
+        top:160px;
+        opacity:0;
+    }
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.tab-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.tab-btn.active{
+    background:var(--primary);
+    color:white;
+}
+
+.tab-content{
+    display:none;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+.quiz-question{
+    margin-bottom:25px;
+}
+
+.quiz-option{
+    display:block;
+    background:var(--bg);
+    border:1px solid var(--border);
+    padding:12px;
+    border-radius:10px;
+    margin:8px 0;
+    cursor:pointer;
+}
+
+.quiz-option:hover{
+    border-color:var(--primary);
+}
+
+.result{
+    display:none;
+    text-align:center;
+    padding:30px;
+    border-radius:18px;
+    background:rgba(22,163,74,.12);
+}
+
+.score{
+    font-size:60px;
+    font-weight:800;
+    color:var(--success);
+}
+
+.progress-wrap{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    z-index:999;
+}
+
+.progress{
+    height:100%;
+    width:0;
+    background:#22c55e;
+}
+
+.search-box{
+    width:100%;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    font-size:16px;
+}
+
+footer{
+    text-align:center;
+    padding:40px 20px;
+    background:#0f172a;
+    color:white;
+}
+
+@media(max-width:700px){
+    .sensor-demo{
+        grid-template-columns:1fr;
+    }
+
+    .flow{
+        flex-direction:column;
+    }
+
+    .arrow{
+        transform:rotate(90deg);
+    }
+
+    .device{
+        transform:scale(.85);
+    }
+
+    nav{
+        position:relative;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+</div>
+
+<header id="home">
+    <div class="hero">
+        <div style="font-size:70px">🌐📡</div>
+
+        <h1>Internet of Things</h1>
+
+        <p>
+            สื่อการเรียนรู้เรื่อง Internet of Things
+            เทคโนโลยีที่ทำให้อุปกรณ์ต่าง ๆ สามารถเชื่อมต่อ
+            สื่อสาร และแลกเปลี่ยนข้อมูลกันได้
+        </p>
+
+        <button class="btn btn-light"
+                onclick="document.getElementById('lesson').scrollIntoView()">
+            🚀 เริ่มเรียนรู้
+        </button>
+    </div>
+</header>
+
+<nav>
+    <a href="#home">🏠 หน้าแรก</a>
+    <a href="#lesson">📚 บทเรียน</a>
+    <a href="#simulation">🔄 Simulation</a>
+    <a href="#application">💡 การใช้งาน</a>
+    <a href="#security">🔐 ความปลอดภัย</a>
+    <a href="#quiz">📝 แบบทดสอบ</a>
+
+    <div class="nav-spacer"></div>
+
+    <button class="btn btn-light" onclick="toggleDark()">
+        🌙
+    </button>
+</nav>
+
+<main class="container">
+
+<section id="lesson">
+
+    <h2 class="section-title">📚 บทเรียน IoT</h2>
+
+    <p class="section-desc">
+        เลือกหัวข้อเพื่อเรียนรู้
+    </p>
+
+    <div class="tabs">
+
+        <button class="tab-btn active"
+                onclick="openTab('tab1',this)">
+            1. IoT คืออะไร
+        </button>
+
+        <button class="tab-btn"
+                onclick="openTab('tab2',this)">
+            2. องค์ประกอบ
+        </button>
+
+        <button class="tab-btn"
+                onclick="openTab('tab3',this)">
+            3. การทำงาน
+        </button>
+
+        <button class="tab-btn"
+                onclick="openTab('tab4',this)">
+            4. ประโยชน์
+        </button>
+
+        <button class="tab-btn"
+                onclick="openTab('tab5',this)">
+            5. ตัวอย่าง
+        </button>
+
+    </div>
+
+    <div id="tab1" class="tab-content active card">
+
+        <h3>🌐 IoT คืออะไร?</h3>
+
+        <p>
+            IoT หรือ Internet of Things คือแนวคิดของการนำอุปกรณ์
+            หรือสิ่งต่าง ๆ มาเชื่อมต่อกับเครือข่าย เพื่อให้สามารถ
+            รับข้อมูล ส่งข้อมูล ประมวลผล และทำงานร่วมกันได้
+        </p>
+
+        <p>
+            ตัวอย่างเช่น หลอดไฟอัจฉริยะ กล้องวงจรปิด
+            เครื่องปรับอากาศอัจฉริยะ นาฬิกาอัจฉริยะ
+            รถยนต์ และอุปกรณ์ตรวจวัดต่าง ๆ
+        </p>
+
+        <div class="card">
+            <h3>💡 แนวคิดสำคัญ</h3>
+            <p>
+                IoT ไม่ได้หมายถึงแค่ "อุปกรณ์ต่อ Internet"
+                แต่รวมถึงการรับรู้ข้อมูล การสื่อสาร
+                การประมวลผล และการนำข้อมูลไปใช้เพื่อให้เกิดการทำงาน
+                หรือบริการที่มีประโยชน์
+            </p>
+        </div>
+
+    </div>
+
+    <div id="tab2" class="tab-content card">
+
+        <h3>🔌 องค์ประกอบของ IoT</h3>
+
+        <div class="grid">
+
+            <div class="card icon-card">
+                <div class="icon">🌡️</div>
+                <h3>Sensor</h3>
+                <p>
+                    ตรวจวัดข้อมูลจากโลกจริง
+                    เช่น อุณหภูมิ แสง ความชื้น
+                </p>
+            </div>
+
+            <div class="card icon-card">
+                <div class="icon">⚙️</div>
+                <h3>Controller</h3>
+                <p>
+                    ประมวลผลและตัดสินใจจากข้อมูล
+                </p>
+            </div>
+
+            <div class="card icon-card">
+                <div class="icon">📡</div>
+                <h3>Network</h3>
+                <p>
+                    ส่งข้อมูลผ่าน Wi-Fi,
+                    Bluetooth หรือเครือข่ายอื่น
+                </p>
+            </div>
+
+            <div class="card icon-card">
+                <div class="icon">☁️</div>
+                <h3>Cloud</h3>
+                <p>
+                    จัดเก็บและประมวลผลข้อมูล
+                </p>
+            </div>
+
+            <div class="card icon-card">
+                <div class="icon">🔧</div>
+                <h3>Actuator</h3>
+                <p>
+                    ทำให้เกิดการกระทำ เช่น
+                    เปิดไฟ เปิดพัดลม หรือหมุนมอเตอร์
+                </p>
+            </div>
+
+            <div class="card icon-card">
+                <div class="icon">📱</div>
+                <h3>Application</h3>
+                <p>
+                    แสดงข้อมูลและให้ผู้ใช้ควบคุมระบบ
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="tab3" class="tab-content card">
+
+        <h3>🔄 IoT ทำงานอย่างไร?</h3>
+
+        <div class="flow">
+
+            <div class="flow-box">
+                🌡️<br>
+                Sensor
+            </div>
+
+            <div class="arrow">➡️</div>
+
+            <div class="flow-box">
+                📡<br>
+                Network
+            </div>
+
+            <div class="arrow">➡️</div>
+
+            <div class="flow-box">
+                ☁️<br>
+                Cloud
+            </div>
+
+            <div class="arrow">➡️</div>
+
+            <div class="flow-box">
+                📱<br>
+                Application
+            </div>
+
+            <div class="arrow">➡️</div>
+
+            <div class="flow-box">
+                ⚙️<br>
+                Actuator
+            </div>
+
+        </div>
+
+        <p>
+            ตัวอย่างเช่น Sensor ตรวจพบว่าอุณหภูมิในห้องสูง
+            ระบบส่งข้อมูลไปยัง Cloud เพื่อประมวลผล
+            จากนั้น Application หรือระบบควบคุมสามารถสั่งให้
+            เครื่องปรับอากาศทำงานได้
+        </p>
+
+    </div>
+
+    <div id="tab4" class="tab-content card">
+
+        <h3>🚀 ประโยชน์ของ IoT</h3>
+
+        <ul>
+            <li>เพิ่มความสะดวกในการควบคุมอุปกรณ์</li>
+            <li>เก็บข้อมูลได้แบบอัตโนมัติ</li>
+            <li>ช่วยตรวจสอบสถานะของอุปกรณ์</li>
+            <li>ช่วยลดการทำงานที่ซ้ำซ้อน</li>
+            <li>ช่วยวิเคราะห์ข้อมูลเพื่อการตัดสินใจ</li>
+            <li>สนับสนุนระบบ Smart Home และ Smart City</li>
+            <li>นำไปใช้ในภาคการเกษตร อุตสาหกรรม และธุรกิจ</li>
+        </ul>
+
+    </div>
+
+    <div id="tab5" class="tab-content card">
+
+        <h3>💡 ตัวอย่าง IoT รอบตัวเรา</h3>
+
+        <div class="grid">
+
+            <div class="card">
+                🏠 <strong>Smart Home</strong>
+                <p>
+                    ควบคุมไฟ เครื่องปรับอากาศ
+                    กล้อง และอุปกรณ์ต่าง ๆ
+                </p>
+            </div>
+
+            <div class="card">
+                🌾 <strong>Smart Agriculture</strong>
+                <p>
+                    ตรวจวัดความชื้นในดิน
+                    และควบคุมระบบรดน้ำ
+                </p>
+            </div>
+
+            <div class="card">
+                🏭 <strong>Smart Factory</strong>
+                <p>
+                    ตรวจสอบเครื่องจักร
+                    และวิเคราะห์ข้อมูลการผลิต
+                </p>
+            </div>
+
+            <div class="card">
+                🚗 <strong>Connected Vehicle</strong>
+                <p>
+                    รถยนต์สามารถเชื่อมต่อ
+                    และส่งข้อมูลไปยังระบบต่าง ๆ
+                </p>
+            </div>
+
+            <div class="card">
+                🏥 <strong>Healthcare</strong>
+                <p>
+                    อุปกรณ์สวมใส่และอุปกรณ์ตรวจวัด
+                    สามารถส่งข้อมูลได้
+                </p>
+            </div>
+
+            <div class="card">
+                🏙️ <strong>Smart City</strong>
+                <p>
+                    ระบบไฟจราจร ที่จอดรถ
+                    และการจัดการสาธารณูปโภค
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="simulation">
+
+    <h2 class="section-title">🔄 Simulation: ระบบ IoT</h2>
+
+    <p class="section-desc">
+        ทดลองดูการส่งข้อมูลจาก Sensor ไปยัง Cloud
+    </p>
+
+    <div class="card">
+
+        <div class="simulation" id="iotSimulation">
+
+            <div class="device home">
+                🏠<br>
+                <strong>Smart Home</strong>
+            </div>
+
+            <div class="device sensor">
+                🌡️<br>
+                Sensor
+            </div>
+
+            <div class="device cloud">
+                ☁️<br>
+                Cloud
+            </div>
+
+            <div class="packet"></div>
+
+        </div>
+
+        <br>
+
+        <button class="btn btn-primary"
+                onclick="startSimulation()">
+            ▶ เริ่ม Simulation
+        </button>
+
+        <button class="btn btn-success"
+                onclick="sendData()">
+            📡 ส่งข้อมูล
+        </button>
+
+        <p id="simulationText">
+            กดปุ่มเพื่อเริ่มการจำลอง
+        </p>
+
+    </div>
+
+</section>
+
+
+<section id="sensor">
+
+    <h2 class="section-title">🌡️ Simulation: Sensor</h2>
+
+    <div class="sensor-demo">
+
+        <div class="sensor-display">
+
+            <div>🌡️ อุณหภูมิ</div>
+
+            <div class="temperature"
+                 id="temperature">
+                25°C
+            </div>
+
+            <div class="gauge">
+                <div class="gauge-bar"
+                     id="gauge">
+                </div>
+            </div>
+
+            <button class="btn btn-warning"
+                    onclick="randomTemperature()">
+                🎲 สุ่มค่า Sensor
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h3>📊 การอ่านค่า</h3>
+
+            <p id="sensorStatus">
+                สถานะปกติ
+            </p>
+
+            <hr>
+
+            <p>
+                Sensor คืออุปกรณ์ที่ใช้ตรวจวัด
+                คุณสมบัติของสภาพแวดล้อมหรือวัตถุ
+                แล้วส่งข้อมูลเข้าสู่ระบบ IoT
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="application">
+
+    <h2 class="section-title">💡 IoT ในชีวิตจริง</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>🏠 Smart Home</h3>
+            <p>
+                เปิด-ปิดไฟและเครื่องใช้ไฟฟ้า
+                ผ่านโทรศัพท์มือถือ
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌾 Smart Farm</h3>
+            <p>
+                ตรวจสอบความชื้นในดิน
+                และควบคุมการให้น้ำ
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🏭 Smart Factory</h3>
+            <p>
+                ตรวจสอบเครื่องจักร
+                และข้อมูลการผลิต
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🏥 Healthcare</h3>
+            <p>
+                อุปกรณ์สวมใส่สามารถเก็บข้อมูล
+                และส่งต่อให้ระบบวิเคราะห์
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="security">
+
+    <h2 class="section-title">🔐 ความปลอดภัยของ IoT</h2>
+
+    <div class="card">
+
+        <p>
+            อุปกรณ์ IoT ที่เชื่อมต่อเครือข่ายสามารถนำข้อมูล
+            ไปใช้ประโยชน์ได้มาก แต่การเชื่อมต่อจำนวนมาก
+            ก็ทำให้ต้องให้ความสำคัญกับความปลอดภัย
+            ความเป็นส่วนตัว และความน่าเชื่อถือของระบบ
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>🔑 1. รหัสผ่าน</h3>
+            <p>
+                เปลี่ยนรหัสผ่านเริ่มต้น
+                และใช้รหัสผ่านที่คาดเดาได้ยาก
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🔄 2. Update</h3>
+            <p>
+                อัปเดต Firmware และ Software
+                อย่างสม่ำเสมอ
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🛡️ 3. Network</h3>
+            <p>
+                แยกเครือข่ายอุปกรณ์ IoT
+                และใช้ระบบรักษาความปลอดภัย
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🔒 4. Privacy</h3>
+            <p>
+                ระวังข้อมูลส่วนบุคคล
+                ที่อุปกรณ์สามารถเก็บรวบรวมได้
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section>
+
+    <h2 class="section-title">🔎 ค้นหาเนื้อหา</h2>
+
+    <input class="search-box"
+           id="search"
+           placeholder="พิมพ์คำค้น เช่น Sensor, Cloud, Smart Home..."
+           oninput="searchContent()">
+
+    <div id="searchResult"></div>
+
+</section>
+
+
+<section id="quiz">
+
+    <h2 class="section-title">📝 แบบทดสอบหลังเรียน</h2>
+
+    <p class="section-desc">
+        จำนวน 10 ข้อ คะแนนเต็ม 10 คะแนน
+    </p>
+
+    <div id="quizContainer"></div>
+
+    <button class="btn btn-primary"
+            onclick="checkQuiz()">
+        ✅ ตรวจคำตอบ
+    </button>
+
+    <button class="btn btn-warning"
+            onclick="resetQuiz()">
+        🔄 ทำใหม่
+    </button>
+
+    <div class="result" id="result">
+
+        <div>คะแนนของคุณ</div>
+
+        <div class="score"
+             id="score">
+            0/10
+        </div>
+
+        <p id="resultMessage"></p>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">📌 สรุปการเรียนรู้</h2>
+
+    <div class="card">
+
+        <h3>IoT = Connect + Sense + Process + Act</h3>
+
+        <p>
+            IoT คือการนำสิ่งต่าง ๆ มาเชื่อมต่อกัน
+            เพื่อรับข้อมูล ประมวลผล แลกเปลี่ยนข้อมูล
+            และสามารถสั่งงานหรือทำงานตอบสนองต่อข้อมูลได้
+        </p>
+
+        <div class="flow">
+
+            <div class="flow-box">👁️ Sense</div>
+
+            <div class="arrow">➡️</div>
+
+            <div class="flow-box">📡 Connect</div>
+
+            <div class="arrow">➡️</div>
+
+            <div class="flow-box">🧠 Process</div>
+
+            <div class="arrow">➡️</div>
+
+            <div class="flow-box">⚙️ Act</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h3>🌐 Internet of Things</h3>
+
+    <p>
+        สื่อการเรียนรู้แบบ Interactive
+    </p>
+
+    <p>
+        สร้างด้วย HTML + CSS + JavaScript
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   DARK MODE
+========================= */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "iotDark",
+        document.body.classList.contains("dark")
+    );
+
+}
+
+if(localStorage.getItem("iotDark")==="true"){
+    document.body.classList.add("dark");
+}
+
+
+/* =========================
+   TABS
+========================= */
+
+function openTab(id,button){
+
+    document.querySelectorAll(".tab-content")
+        .forEach(el=>el.classList.remove("active"));
+
+    document.querySelectorAll(".tab-btn")
+        .forEach(el=>el.classList.remove("active"));
+
+    document.getElementById(id)
+        .classList.add("active");
+
+    button.classList.add("active");
+
+}
+
+
+/* =========================
+   SIMULATION
+========================= */
+
+function startSimulation(){
+
+    const sim =
+        document.getElementById("iotSimulation");
+
+    sim.classList.remove("animate");
+
+    void sim.offsetWidth;
+
+    sim.classList.add("animate");
+
+    document.getElementById("simulationText")
+        .innerHTML =
+        "🔄 Sensor กำลังตรวจวัดข้อมูล → 📡 ส่งข้อมูล → ☁️ Cloud กำลังประมวลผล";
+
+}
+
+
+function sendData(){
+
+    document.getElementById("simulationText")
+        .innerHTML =
+        "📡 ส่งข้อมูลสำเร็จ! Sensor ส่งข้อมูลไปยัง Cloud แล้ว ☁️";
+
+}
+
+
+/* =========================
+   SENSOR
+========================= */
+
+function randomTemperature(){
+
+    const temp =
+        Math.floor(Math.random()*21)+20;
+
+    document.getElementById("temperature")
+        .textContent =
+        temp+"°C";
+
+    const percent =
+        Math.min(100,Math.max(0,(temp-15)*5));
+
+    document.getElementById("gauge")
+        .style.width =
+        percent+"%";
+
+    let status="🟢 อุณหภูมิปกติ";
+
+    if(temp>=35){
+        status="🔴 อุณหภูมิสูงมาก";
+    }
+    else if(temp>=30){
+        status="🟡 อุณหภูมิเริ่มสูง";
+    }
+
+    document.getElementById("sensorStatus")
+        .textContent=status;
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+function searchContent(){
+
+    const keyword =
+        document.getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const result =
+        document.getElementById("searchResult");
+
+    if(!keyword){
+
+        result.innerHTML="";
+
+        return;
+    }
+
+    const sections =
+        document.querySelectorAll(
+            "section,.card"
+        );
+
+    let count=0;
+
+    sections.forEach(section=>{
+
+        const text =
+            section.innerText.toLowerCase();
+
+        if(text.includes(keyword)){
+
+            section.style.outline =
+                "3px solid #22c55e";
+
+            count++;
+
+        }
+        else{
+
+            section.style.outline="";
+
+        }
+
+    });
+
+    result.innerHTML =
+        `<div class="card">
+            🔎 พบเนื้อหาที่เกี่ยวข้อง ${count} รายการ
+        </div>`;
+
+}
+
+
+/* =========================
+   QUIZ DATA
+========================= */
+
+const questions = [
+
+{
+    q:"IoT ย่อมาจากอะไร?",
+    options:[
+        "Internet of Things",
+        "Information of Technology",
+        "Internet Online Technology",
+        "Intelligent Online Things"
+    ],
+    answer:0
+},
+
+{
+    q:"อุปกรณ์ใดทำหน้าที่ตรวจวัดข้อมูล?",
+    options:[
+        "Sensor",
+        "Cloud",
+        "Router",
+        "Application"
+    ],
+    answer:0
+},
+
+{
+    q:"ข้อใดเป็นตัวอย่างของ IoT?",
+    options:[
+        "หลอดไฟอัจฉริยะ",
+        "สมุดกระดาษ",
+        "ดินสอ",
+        "โต๊ะไม้"
+    ],
+    answer:0
+},
+
+{
+    q:"Cloud มีบทบาทอย่างไรในระบบ IoT?",
+    options:[
+        "จัดเก็บและประมวลผลข้อมูล",
+        "เป็นแบตเตอรี่",
+        "เป็นสายไฟ",
+        "เป็นเซนเซอร์เท่านั้น"
+    ],
+    answer:0
+},
+
+{
+    q:"Actuator ทำหน้าที่อะไร?",
+    options:[
+        "ทำให้เกิดการกระทำ",
+        "จัดเก็บข้อมูลเท่านั้น",
+        "แสดงเว็บไซต์เท่านั้น",
+        "สร้างบัญชีผู้ใช้"
+    ],
+    answer:0
+},
+
+{
+    q:"ข้อใดเป็นตัวอย่างของ Smart Agriculture?",
+    options:[
+        "ระบบตรวจวัดความชื้นในดิน",
+        "เครื่องคิดเลข",
+        "หนังสือ",
+        "ปากกา"
+    ],
+    answer:0
+},
+
+{
+    q:"ข้อใดช่วยเพิ่มความปลอดภัยของ IoT?",
+    options:[
+        "เปลี่ยนรหัสผ่านเริ่มต้น",
+        "ใช้รหัสผ่าน 1234",
+        "ไม่อัปเดตอุปกรณ์",
+        "เปิดอุปกรณ์ให้ทุกคนเข้าถึง"
+    ],
+    answer:0
+},
+
+{
+    q:"Sensor อุณหภูมิใช้สำหรับอะไร?",
+    options:[
+        "ตรวจวัดอุณหภูมิ",
+        "เพิ่มความเร็ว Internet",
+        "จัดเก็บไฟล์",
+        "สร้างเว็บไซต์"
+    ],
+    answer:0
+},
+
+{
+    q:"ข้อใดเกี่ยวข้องกับ Smart Home?",
+    options:[
+        "ควบคุมไฟผ่านระบบเครือข่าย",
+        "เขียนหนังสือด้วยมือ",
+        "วาดภาพบนกระดาษ",
+        "ใช้ดินสอ"
+    ],
+    answer:0
+},
+
+{
+    q:"หัวใจสำคัญของ IoT คืออะไร?",
+    options:[
+        "การเชื่อมต่อและแลกเปลี่ยนข้อมูล",
+        "การพิมพ์เอกสาร",
+        "การวาดรูป",
+        "การเขียนด้วยมือ"
+    ],
+    answer:0
+}
+
+];
+
+
+/* =========================
+   CREATE QUIZ
+========================= */
+
+function loadQuiz(){
+
+    const container =
+        document.getElementById("quizContainer");
+
+    container.innerHTML="";
+
+    questions.forEach((item,index)=>{
+
+        const div =
+            document.createElement("div");
+
+        div.className="quiz-question card";
+
+        let html=
+            `<h3>${index+1}. ${item.q}</h3>`;
+
+        item.options.forEach(
+            (option,optIndex)=>{
+
+                html += `
+                <label class="quiz-option">
+                    <input
+                        type="radio"
+                        name="q${index}"
+                        value="${optIndex}">
+                    ${option}
+                </label>
+                `;
+
+            }
+        );
+
+        div.innerHTML=html;
+
+        container.appendChild(div);
+
+    });
+
+}
+
+loadQuiz();
+
+
+/* =========================
+   CHECK QUIZ
+========================= */
+
+function checkQuiz(){
+
+    let score=0;
+
+    questions.forEach((q,index)=>{
+
+        const selected =
+            document.querySelector(
+                `input[name="q${index}"]:checked`
+            );
+
+        if(selected &&
+           Number(selected.value)===q.answer){
+
+            score++;
+
+        }
+
+    });
+
+    document.getElementById("score")
+        .textContent =
+        score+"/10";
+
+    let message="";
+
+    if(score>=9){
+        message="🏆 ยอดเยี่ยมมาก!";
+    }
+    else if(score>=7){
+        message="🎉 ทำได้ดีมาก!";
+    }
+    else if(score>=5){
+        message="👍 ผ่านระดับพื้นฐาน";
+    }
+    else{
+        message="📚 แนะนำให้ทบทวนบทเรียนอีกครั้ง";
+    }
+
+    document.getElementById("resultMessage")
+        .textContent=message;
+
+    document.getElementById("result")
+        .style.display="block";
+
+    localStorage.setItem(
+        "iotScore",
+        score
+    );
+
+}
+
+
+/* =========================
+   RESET QUIZ
+========================= */
+
+function resetQuiz(){
+
+    document
+        .querySelectorAll(
+            '#quizContainer input[type="radio"]'
+        )
+        .forEach(input=>{
+            input.checked=false;
+        });
+
+    document.getElementById("result")
+        .style.display="none";
+
+}
+
+
+/* =========================
+   SCROLL PROGRESS
+========================= */
+
+window.addEventListener("scroll",()=>{
+
+    const scrollTop =
+        document.documentElement.scrollTop;
+
+    const height =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const percent =
+        (scrollTop/height)*100;
+
+    document.getElementById("progress")
+        .style.width=percent+"%";
+
+});
+
+</script>
+
+</body>
+</html>
